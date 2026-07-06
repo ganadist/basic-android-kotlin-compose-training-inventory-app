@@ -16,17 +16,31 @@
 
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
-    extra.apply {
-        set("room_version", "2.6.0")
+    gradle.extra.apply {
+        set("room3_version", "3.0.0")
+    }
+    dependencies {
+        // https://issuetracker.google.com/issues/431147146
+        // Set Kotlin and KSP version strictly to avoid version conflict with
+        // Android Gradle Plugin 9.0+
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin") {
+            version {
+                strictly("2.3.21")
+            }
+        }
+        classpath("com.google.devtools.ksp:symbol-processing-gradle-plugin") {
+            version {
+                strictly("2.3.9")
+            }
+        }
     }
 }
 
 plugins {
-    id("com.android.application") version "8.1.4" apply false
-    id("com.android.library") version "8.1.4" apply false
-    id("org.jetbrains.kotlin.android") version "1.9.20" apply false
+    id("com.android.application") version "9.2.1" apply false
+    id("com.android.library") version "9.2.1" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.3.21" apply false
+    id("androidx.room3") version (gradle.extra["room3_version"] as String) apply false
+    id("com.google.devtools.ksp") version "2.3.9" apply false
 }
 
-tasks.register("clean", Delete::class) {
-    delete(rootProject.buildDir)
-}
